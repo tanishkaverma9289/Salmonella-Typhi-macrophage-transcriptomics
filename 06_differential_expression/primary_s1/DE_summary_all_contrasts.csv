@@ -1,0 +1,10 @@
+"contrast","tier","positive_log2FC_means","genes_tested","padj_NA_total","pvalue_NA_cooks_outlier","padj_NA_independent_filtering","sig_0.05_total","sig_0.05_up_in_numerator","sig_0.05_up_in_reference","sig_0.01_total","sig_0.01_up_in_numerator","sig_0.01_up_in_reference","sig_0.05_and_abs_log2FC_ge_1_descriptive"
+"Replicating vs NonReplicating","PRIMARY","higher in Replicating",16813,1630,0,1630,1152,652,500,487,275,212,520
+"Replicating vs Uninfected","secondary","higher in Replicating",16813,0,0,0,9783,5057,4726,8309,4383,3926,6290
+"NonReplicating vs Uninfected","secondary","higher in NonReplicating",16813,0,0,0,9194,4747,4447,7673,4081,3592,5689
+"Bystander vs Uninfected","secondary","higher in Bystander",16813,0,0,0,8927,4577,4350,7340,3885,3455,5396
+"HostKilled vs Uninfected","secondary","higher in HostKilled",16813,0,0,0,9467,4782,4685,7964,4171,3793,5975
+"Mixed vs Uninfected","secondary","higher in Mixed",16813,0,0,0,9548,4878,4670,8049,4225,3824,6060
+"Replicating vs Bystander","benchmark (comparison also in published S3)","higher in Replicating",16813,1630,0,1630,2462,1407,1055,1372,829,543,1093
+"Replicating vs HostKilled","benchmark (comparison also in published S3)","higher in Replicating",16813,978,0,978,677,360,317,277,137,140,311
+"Replicating vs Mixed","benchmark (comparison also in published S3)","higher in Replicating",16813,0,0,0,32,17,15,13,8,5,23
