@@ -1,0 +1,14 @@
+metric,value
+Genes in S1 file,16813
+Genes in GEO file,16678
+Genes shared,16627
+S1 significant padj < 0.05,1152
+GEO significant padj < 0.05,1346
+Significant in both,935
+Significant in S1 only,217
+Significant in GEO only,411
+Same direction among genes significant in both,935
+"Spearman log2FC correlation, all shared genes",0.8949179379972036
+"Spearman log2FC correlation, significant in both",0.993252219502377
+S1 significant padj < 0.01,487
+GEO significant padj < 0.01,623
