@@ -1,0 +1,8 @@
+Integrated analysis completed.
+S1 input: C:/Users/tanis/OneDrive/Documents/Macrophage_Transcriptomics/06_Differential_Expression/primary_S1/DE_Replicating_vs_NonReplicating_full.csv
+GEO input: C:/Users/tanis/OneDrive/Documents/Macrophage_Transcriptomics/06_Differential_Expression/sens_GEO_rounded/DE_Replicating_vs_NonReplicating_full.csv
+Shared genes: 16627
+S1 significant (padj < 0.05): 1152
+GEO significant (padj < 0.05): 1346
+Enrichment primary input: S1; universe: genes with finite raw p-values.
+Interpret enrichment as exploratory statistical over-representation, not causal evidence.
