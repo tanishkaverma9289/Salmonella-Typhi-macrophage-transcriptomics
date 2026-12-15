@@ -287,7 +287,7 @@ It helps visualise whether selected differentially expressed genes show conditio
 
 #### Figure 3. Top 50 differentially expressed genes
 
-<img src="08_figures/primary_s1/heatmaps/Primary_top50_heatmap_replicate_effect_removed_VISUALISATION_ONLY.png" width="650">
+<img src="08_figures/primary_s1/heatmaps/Primary_top50_heatmap_replicate_effect_removed_VISUALISATION_ONLY.png" width="500">
 
 *Figure 3. Heatmap showing the expression patterns of the top 50 differentially expressed genes across experimental samples. The visualisation accounts for replicate effects, allowing comparison of expression patterns across experimental conditions.*
 
