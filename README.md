@@ -226,7 +226,7 @@ The 1,152 significant genes represent genes with statistically significant diffe
 
 #### Main differential expression visualisation
 
-<img src=".08_figures/primary_s1/volcano_plots/Volcano_Replicating_vs_NonReplicating.pdf" width="100%">
+<img src="./Volcano_Replicating_vs_NonReplicating.pdf" width="100%">
 
 *Figure 1. Volcano plot showing differential gene expression between Replicating and NonReplicating conditions using the primary S1 count matrix.*
 
