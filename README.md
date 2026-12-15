@@ -47,7 +47,7 @@ The published differential expression results supplied in the study's S3 supplem
 
 The analysis was performed using R and DESeq2, with PowerShell used to organise and execute the analysis workflow on Windows.
 
-### 1. Data preparation
+### Data preparation
 
 - Imported and inspected the S1 supplementary count matrix.
 - Examined the GEO-derived count matrix independently.
@@ -55,7 +55,7 @@ The analysis was performed using R and DESeq2, with PowerShell used to organise 
 - Prepared sample metadata and experimental group information.
 - Applied a low-count filtering criterion, retaining genes with at least 10 counts in at least three samples.
 
-### 2. Quality control
+### Quality control
 
 Quality assessment included:
 
@@ -67,7 +67,7 @@ Quality assessment included:
 - Dispersion estimates.
 - Cook's distance diagnostics.
 
-### 3. Differential gene expression analysis
+### Differential gene expression analysis
 
 Differential expression analysis was performed using DESeq2.
 
@@ -91,7 +91,7 @@ Nine pairwise contrasts were examined:
 
 The primary significance threshold was adjusted p-value (Benjamini–Hochberg) < 0.05. A stricter threshold of adjusted p-value < 0.01 was also examined for comparison with the published results.
 
-### 4. Sensitivity analysis
+### Sensitivity analysis
 
 To assess the robustness of the findings, the differential expression workflow was repeated using the GEO-derived rounded count matrix.
 
@@ -102,7 +102,7 @@ The results from the S1 and GEO matrices were compared at the gene level, includ
 - Correlation of log2 fold-change estimates.
 - Overlap of significant genes.
 
-### 5. Functional enrichment analysis
+### Functional enrichment analysis
 
 Exploratory over-representation analysis was conducted to investigate biological processes and pathways associated with differentially expressed genes.
 
@@ -166,39 +166,6 @@ Comparison of the primary S1 analysis with the GEO-derived sensitivity analysis 
 Although the number of significant genes differed between the two matrices, all 935 genes significant in both analyses showed the same direction of differential expression.
 
 This provides evidence of directional consistency across the two count matrices, while also demonstrating that the choice of input matrix can influence differential expression significance.
-
-## Repository Structure
-
-```text
-Salmonella-Typhi-Host-Transcriptomic-Response/
-│
-├── 01_raw_data/
-│
-├── 02_metadata/
-│
-├── 03_processed_data/
-│
-├── 04_scripts/
-│
-├── 05_quality_control/
-│
-├── 06_differential_expression/
-│   ├── primary_s1/
-│   └── sensitivity_geo/
-│
-├── 07_integrated_analysis/
-│
-├── 08_figures/
-│   ├── primary_s1/
-│   ├── sensitivity_geo/
-│   └── integrated/
-│
-├── 09_reference_tables/
-│
-├── README.md
-├── .gitignore
-└── LICENSE
-```
 
 ### Folder descriptions
 
