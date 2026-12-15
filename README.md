@@ -358,7 +358,7 @@ These comparisons provide a sensitivity assessment, not independent experimental
 
 #### Figure 5. Comparison of Significant Differentially Expressed Genes
 
-![Comparison of significant gene counts](08_figures/integrated/S1_GEO_significant_gene_counts.png)
+<img src="08_figures/integrated/S1_GEO_significant_gene_counts.png" width="650">
 
 *Figure 5. Comparison of significant gene counts identified using the two count matrices.*
 
