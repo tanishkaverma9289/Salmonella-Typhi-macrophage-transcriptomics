@@ -350,13 +350,17 @@ However, the differences in significance demonstrate that statistical results ca
 
 These comparisons provide a sensitivity assessment, not independent experimental validation, because both matrices originate from the same underlying study.
 
+#### Figure 4. Agreement Between Log2 Fold-Change Estimates
+
 ![Agreement between S1 and GEO log2 fold changes](08_figures/integrated/S1_GEO_log2FC_agreement.png)
 
-*Figure 7. Agreement between log2 fold-change estimates obtained using the primary S1 count matrix and the GEO-derived rounded count matrix.*
+*Figure 4. Agreement between log2 fold-change estimates obtained using the primary S1 count matrix and the GEO-derived rounded count matrix.*
+
+#### Figure 5. Comparison of Significant Differentially Expressed Genes
 
 ![Comparison of significant gene counts](08_figures/integrated/S1_GEO_significant_gene_counts.png)
 
-*Figure 8. Comparison of the number of significantly differentially expressed genes identified using the two count matrices at the specified adjusted p-value thresholds.*
+*Figure 5. Comparison of significant gene counts identified using the two count matrices.*
 
 ## Selected Genes of Interest
 
