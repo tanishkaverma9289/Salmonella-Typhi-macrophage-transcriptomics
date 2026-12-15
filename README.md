@@ -324,8 +324,6 @@ The enrichment of cell-cycle-associated annotations does not establish that macr
 
 Likewise, pathway labels involving vascular development or disease-associated KEGG pathways should be interpreted as annotations to overlapping genes, not evidence that those biological events or diseases occurred in the experimental system.
 
-[Insert a representative GO BP or KEGG enrichment figure here]
-
 ### Cross-matrix robustness analysis
 
 A comparison was performed between the primary S1 analysis and the GEO-derived sensitivity analysis.
@@ -352,7 +350,13 @@ However, the differences in significance demonstrate that statistical results ca
 
 These comparisons provide a sensitivity assessment, not independent experimental validation, because both matrices originate from the same underlying study.
 
-[Insert an S1 vs GEO comparison figure here, if available]
+![Agreement between S1 and GEO log2 fold changes](08_figures/integrated/S1_GEO_log2FC_agreement.png)
+
+*Figure 7. Agreement between log2 fold-change estimates obtained using the primary S1 count matrix and the GEO-derived rounded count matrix.*
+
+![Comparison of significant gene counts](08_figures/integrated/S1_GEO_significant_gene_counts.png)
+
+*Figure 8. Comparison of the number of significantly differentially expressed genes identified using the two count matrices at the specified adjusted p-value thresholds.*
 
 ## Selected Genes of Interest
 
