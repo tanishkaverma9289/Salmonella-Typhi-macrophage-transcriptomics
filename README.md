@@ -142,7 +142,7 @@ Both the complete dataset and infected experimental conditions were examined.
 
 #### Figure 1. Overall sample distribution
 
-![Overall PCA](08_figures/primary_s1/PCA_all_PC1_PC2.png)
+![Overall PCA](08_figures/primary_s1/PCA/PCA_all_PC1_PC2.png)
 
 *Figure 1. Principal component analysis of all six experimental groups, showing overall sample-level variation.*
 
