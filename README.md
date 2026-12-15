@@ -1,43 +1,26 @@
 # Salmonella Typhi–Host Transcriptomic Response
 
-### An independent RNA-seq reanalysis of host transcriptional responses associated with different intracellular replication states of *Salmonella enterica* serovar Typhi in THP-1-derived macrophage-like cells.
+### An independent RNA-seq reanalysis exploring host transcriptional responses associated with different intracellular replication states of *Salmonella enterica* serovar Typhi in THP-1-derived macrophage-like cells.
 
-**Research areas:** Host–pathogen interactions | Transcriptomics | Differential gene expression | Immunology | Functional enrichment
+**Research areas:** Transcriptomics | Host–Pathogen Interactions | Differential Gene Expression | Immunology | Functional Enrichment
 
 ---
 
 ## 1. Project Overview
 
-The interaction between intracellular bacterial pathogens and host immune cells involves complex changes in gene expression, cellular metabolism, immune signalling and stress-response pathways.
+Intracellular bacterial pathogens interact with host cells through complex processes involving immune signalling, cellular metabolism, intracellular trafficking and stress responses. The ability of a pathogen to survive and replicate within host cells is an important aspect of host–pathogen interactions.
 
-*Salmonella enterica* serovar Typhi (*S. Typhi*), the causative agent of typhoid fever, is capable of interacting with host cells and occupying intracellular environments. The ability of bacteria to survive and replicate within host cells is an important aspect of host–pathogen biology.
+This project presents an independent computational reanalysis of publicly available RNA-sequencing data to investigate differences in host gene expression associated with different intracellular replication states of *Salmonella enterica* serovar Typhi (*S. Typhi*).
 
-However, host cells associated with different intracellular bacterial replication states may exhibit different transcriptional profiles.
+Using RNA-seq data from THP-1-derived macrophage-like cells, the analysis examines transcriptional differences across six experimental conditions, with particular emphasis on the comparison between **Replicating and NonReplicating** intracellular bacterial conditions.
 
-This project investigates these differences through an independent computational reanalysis of publicly available RNA-sequencing data from THP-1-derived macrophage-like cells challenged with *S. Typhi*.
+The analysis includes quality control, principal component analysis, differential gene expression, functional enrichment and a sensitivity assessment using two count matrices derived from the same study.
 
-The primary focus is the comparison between the **Replicating** and **NonReplicating** experimental conditions.
+The objective is to identify host transcriptional patterns associated with the experimental conditions, examine their biological annotations and assess the consistency of gene-level results across different data inputs.
 
-The analysis combines differential gene expression, exploratory functional enrichment, sample-level quality assessment and cross-matrix sensitivity analysis to examine transcriptional patterns associated with these conditions.
+This is an independent reanalysis of an existing public dataset. The original researchers generated the experimental data; this project independently examines and interprets the available transcriptomic information.
 
-Rather than attempting to establish a new molecular mechanism, this project aims to systematically re-examine the available data, assess the consistency of gene expression estimates and identify biological processes represented among the differentially expressed genes.
-
-## 2. Research Background and Rationale
-
-Macrophages are important components of the innate immune system. They recognise, engulf and respond to microorganisms through processes involving phagocytosis, inflammatory signalling, intracellular antimicrobial responses and metabolic regulation.
-
-Intracellular pathogens can interact with these cellular processes in different ways.
-
-The transcriptional response of a host cell may reflect several interconnected biological processes, including:
-
-- Recognition of microbial components and activation of immune signalling.
-- Production and regulation of inflammatory mediators.
-- Changes in carbohydrate and lipid metabolism.
-- Cellular stress responses and protein processing.
-- Regulation of intracellular trafficking and vesicular processes.
-- Changes in cell-cycle-associated gene expression.
-
-RNA sequencing provides an opportunity to examine these responses at the transcriptome level by measuring gene expression across experimental conditions.
+## 2. Research Question and Objectives
 
 ### Central research question
 
@@ -45,44 +28,41 @@ RNA sequencing provides an opportunity to examine these responses at the transcr
 
 ### Objectives
 
-1. Examine the overall transcriptional variation across the six experimental conditions.
-2. Identify differentially expressed genes associated with intracellular bacterial replication-state conditions.
-3. Characterise the differences between replicating and non-replicating conditions.
+1. Examine sample-level variation and quality across the experimental conditions.
+2. Identify differentially expressed host genes associated with intracellular bacterial replication-state conditions.
+3. Investigate the main transcriptional differences between Replicating and NonReplicating conditions.
 4. Explore biological processes and pathways represented among differentially expressed genes.
-5. Compare results obtained from two count matrices derived from the same study.
-6. Evaluate the consistency of gene-level differential expression estimates and their biological interpretation.
+5. Compare differential expression results from two count matrices derived from the same study.
+6. Assess the consistency of gene-level expression estimates across the two analyses.
+7. Compare selected findings with the published supplementary differential expression results.
 
 ## 3. Dataset and Experimental Design
 
 ### Data source
 
-The analysis uses publicly available RNA-seq data from the following GEO accession:
+The project uses publicly available RNA-seq data from the NCBI Gene Expression Omnibus:
 
-**GSE267899 — NCBI Gene Expression Omnibus**
+**GEO accession:** [GSE267899](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267899)
 
-https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267899
-
-The original dataset was generated in the source study by Schade et al. (2024).
+The dataset was generated in the original study by Schade et al. (2024).
 
 ### Experimental model
 
 | Feature | Description |
 |---|---|
 | Host cell model | PMA-differentiated THP-1 cells |
-| Cell type | Human macrophage-like cells |
+| Cell model type | Human macrophage-like cells |
 | Pathogen | *Salmonella enterica* serovar Typhi |
 | Data type | RNA sequencing |
 | Total samples | 18 |
-| Experimental groups | 6 |
-| Replicates | 3 per group |
+| Experimental conditions | 6 |
+| Biological replicates | 3 per condition |
 
-THP-1 is a human monocytic cell line that can be differentiated into macrophage-like cells. Therefore, the findings should be interpreted in the context of this in-vitro cell model rather than treated as direct evidence of responses in primary human macrophages.
+THP-1 is a human monocytic cell line that can be differentiated into macrophage-like cells. These cells are not equivalent to primary human macrophages, and findings should be interpreted within the scope of this in-vitro model.
 
-### Experimental conditions
+### Experimental groups
 
-The dataset includes six experimental groups:
-
-| Group | Experimental condition |
+| Group | Description |
 |---|---|
 | Uninfected (Naive) | Uninfected control cells |
 | Bystander | Bystander cell population |
@@ -93,76 +73,61 @@ The dataset includes six experimental groups:
 
 Each condition contains three biological replicates.
 
-### Count matrices
+### Count matrices and reference data
 
-Two count matrices were used for separate analytical purposes:
+Three sources of count or differential expression information were considered:
 
-**Primary analysis — S1 supplementary count matrix**
+- **S1 supplementary count matrix:** Selected as the primary input for the independent DESeq2 analysis.
+- **GEO-derived count matrix:** Used as an alternative input for sensitivity analysis.
+- **S3 supplementary differential expression results:** Used as a benchmark for comparison with the published results.
 
-The integer count matrix provided in the original study's S1 supplementary material was selected as the primary input for differential expression analysis.
-
-**Sensitivity analysis — GEO-derived count matrix**
-
-The count matrix obtained from GEO was processed separately and used to assess whether the main expression patterns were consistent across the two data sources.
-
-**Published benchmark — S3 supplementary results**
-
-The published differential expression results provided in the study's S3 supplementary material were used as a reference for comparison. They were treated as a benchmark rather than as ground truth.
+The S1 and GEO matrices originate from the same underlying study and therefore do not represent independent biological datasets.
 
 ## 4. Computational Workflow
 
-The workflow was conducted using R, DESeq2 and PowerShell on a Windows environment.
+The analysis was performed using R, DESeq2 and PowerShell in a Windows environment.
 
 ### 4.1 Data preparation and validation
 
-The initial data-processing stage involved:
+The initial processing involved:
 
 - Importing the S1 supplementary count matrix and GEO-derived count matrix.
-- Inspecting gene identifiers and gene annotations.
-- Checking sample correspondence between the count matrices and sample metadata.
-- Examining missing values and invalid count entries.
+- Checking gene identifiers and gene annotations.
+- Examining sample correspondence between the count matrices and sample metadata.
+- Checking for missing identifiers, invalid values and count inconsistencies.
 - Comparing library sizes across the two matrices.
-- Preparing the experimental metadata for downstream modelling.
+- Preparing sample metadata for differential expression analysis.
 
-A low-count filtering criterion was applied, retaining genes with at least 10 counts in at least three samples.
+The primary S1 matrix contained 57,773 gene rows before filtering. A low-count filtering criterion was applied, retaining genes with at least 10 counts in at least three samples.
 
-The primary S1 analysis retained 16,813 genes for downstream testing.
+The primary analysis retained 16,813 genes after filtering, of which 15,183 were tested in the main differential expression comparison.
 
 ### 4.2 Quality control and exploratory analysis
 
-Quality assessment was conducted before interpreting differential expression results.
+Quality control was performed to examine sample-level variation and the characteristics of the RNA-seq data.
 
-The following analyses were performed:
+Analyses included:
 
-**Principal component analysis (PCA)**
+- Principal component analysis (PCA) of all experimental samples.
+- PCA of infected experimental conditions.
+- Sample-to-sample correlation heatmaps.
+- Sample distance heatmaps.
+- Library size distributions.
+- Count distributions.
+- Dispersion estimates.
+- Cook's distance diagnostics.
 
-PCA was used to examine overall sample-level variation and visualise similarities and differences between experimental conditions.
-
-Both the complete dataset and infected experimental conditions were examined.
-
-**Sample correlation analysis**
-
-Sample-to-sample correlation was assessed to examine similarities in expression profiles across biological replicates and experimental groups.
-
-**Sample distance analysis**
-
-Sample distance heatmaps were generated to visualise relationships between samples based on their expression profiles.
-
-**Library size and count distribution**
-
-Library sizes and count distributions were examined to assess differences in sequencing depth and overall count characteristics.
-
-**Dispersion estimation and Cook's distance**
-
-DESeq2 dispersion estimates and Cook's distance diagnostics were examined to assess aspects of statistical modelling and potential influential observations.
+These analyses provided an overview of sample relationships, expression variability, sequencing depth and aspects of the statistical model.
 
 ### 4.3 Differential gene expression analysis
 
 Differential expression analysis was performed using DESeq2.
 
-The primary design formula was:
+The design formula was:
 
-`~ replicate + group`
+```r
+~ replicate + group
+```
 
 The model included replicate and experimental group as explanatory variables.
 
@@ -170,7 +135,7 @@ The primary comparison was:
 
 **Replicating vs NonReplicating**
 
-Additional contrasts were included to examine other experimental conditions relative to one another.
+Eight additional contrasts were examined to investigate differences across the other experimental conditions.
 
 #### Nine differential expression contrasts
 
@@ -186,102 +151,122 @@ Additional contrasts were included to examine other experimental conditions rela
 | 8 | Replicating vs HostKilled |
 | 9 | Replicating vs Mixed |
 
-#### Statistical thresholds
+#### Statistical criteria
 
 Adjusted p-values were calculated using the Benjamini–Hochberg procedure.
 
-Two significance thresholds were examined:
+Two thresholds were examined:
 
-- **padj < 0.05:** Primary threshold for identifying statistically significant differentially expressed genes.
-- **padj < 0.01:** More stringent threshold, also used for comparison with the published study.
+- **Adjusted p-value < 0.05:** Primary threshold for identifying differentially expressed genes.
+- **Adjusted p-value < 0.01:** More stringent threshold, also examined for comparison with the published results.
 
-Full DESeq2 result tables were retained to preserve the statistics for all tested genes, including base mean, log2 fold change, standard error, test statistic, p-value and adjusted p-value.
+Full result tables were retained for all tested genes, including base mean, log2 fold change, standard error, test statistic, p-value and adjusted p-value.
 
-Significant gene tables were also generated separately for the two thresholds.
+Separate significant gene tables were generated for both thresholds.
 
-### 4.4 Sensitivity analysis using the GEO count matrix
+### 4.4 Sensitivity analysis
 
 The differential expression workflow was repeated using the GEO-derived rounded count matrix.
 
-This analysis was performed separately from the primary S1 analysis.
+The purpose was to investigate whether the main gene-expression patterns were consistent across the two count matrices.
 
-The objective was to investigate whether the observed expression patterns were sensitive to the choice of count matrix.
+The comparison examined:
 
-The comparison included:
-
-- Shared genes between the two analyses.
-- Overlap of statistically significant genes.
+- Shared genes.
+- Overlap of significant genes.
 - Directional agreement of log2 fold changes.
-- Spearman correlation of gene-level log2 fold-change estimates.
-- Differences in the number of significant genes.
+- Correlation of gene-level log2 fold-change estimates.
+- Differences in the number of statistically significant genes.
 
 ### 4.5 Comparison with published results
 
-The published differential expression results from the original study's S3 supplementary material were harmonised for comparison with the independent reanalysis.
+The original study's S3 supplementary differential expression results were harmonised and compared with the independent reanalysis.
 
-This comparison was used to examine whether selected published gene-level findings and overall differential expression patterns were consistent with the present workflow.
+This comparison was used to examine selected published gene-level findings and overall agreement between the published results and the current analysis.
 
-Differences in statistical significance were not automatically interpreted as errors, since results can depend on the count input, filtering, model specification, gene annotation and statistical workflow.
+The published results were treated as a reference benchmark, not as ground truth. Differences in statistical significance can arise from differences in count inputs, filtering, model specifications and annotation procedures.
 
 ### 4.6 Functional enrichment analysis
 
-Exploratory functional enrichment was performed to investigate the biological annotations represented among differentially expressed genes.
+Exploratory over-representation analysis was performed to investigate the biological annotations represented among differentially expressed genes.
 
 The analysis included:
 
 - Gene Ontology Biological Process (GO BP).
 - Gene Ontology Molecular Function (GO MF).
 - Gene Ontology Cellular Component (GO CC).
-- Kyoto Encyclopedia of Genes and Genomes (KEGG) pathways.
+- Kyoto Encyclopedia of Genes and Genomes (KEGG).
 
-Enrichment analysis was used to identify over-represented functional annotations among selected gene lists.
+Gene identifier conversion was performed for enrichment analysis. Some genes could not be mapped to Entrez identifiers, which may influence pathway coverage.
 
-Gene identifier mapping was performed for pathway analysis, with some genes remaining unmapped during Ensembl-to-Entrez conversion.
+Enrichment findings were interpreted as functional annotations associated with selected gene lists, not as direct measurements of pathway activity.
 
-The results are therefore interpreted with consideration of annotation coverage and mapping limitations.
+## 5. Results and Key Findings
 
-## 5. Results and Main Observations
+### 5.1 Main differential expression result: Replicating vs NonReplicating
 
-### 5.1 Differential expression: Replicating vs NonReplicating
+The primary S1 analysis identified substantial differences in host gene expression between the Replicating and NonReplicating experimental conditions.
 
-The primary S1 analysis identified the following results:
+The main comparison produced the following results:
 
 | Metric | Result |
 |---|---:|
 | Genes retained after filtering | 16,813 |
-| Genes tested by DESeq2 | 15,183 |
+| Genes tested in the main contrast | 15,183 |
 | Significant genes (padj < 0.05) | 1,152 |
 | Higher in Replicating | 652 |
 | Higher in NonReplicating | 500 |
 | Significant genes (padj < 0.01) | 487 |
-| Higher in Replicating at padj < 0.01 | 275 |
-| Higher in NonReplicating at padj < 0.01 | 212 |
+| Higher in Replicating (padj < 0.01) | 275 |
+| Higher in NonReplicating (padj < 0.01) | 212 |
 
-The results demonstrate differences in host gene expression between the two experimental conditions.
+These results indicate that the two experimental conditions were associated with different host transcriptional profiles.
 
-The full results, including fold changes and adjusted p-values, are available in the differential expression folder.
+The 1,152 significant genes represent genes with statistically significant differences in expression between the two conditions at the selected adjusted p-value threshold. They should not be interpreted as genes uniquely expressed in either condition.
 
-### 5.2 Main differential expression visualisation
+#### Main differential expression visualisation
 
-The volcano plot presents the relationship between estimated log2 fold changes and statistical significance for the Replicating vs NonReplicating comparison.
+![Volcano plot comparing Replicating and NonReplicating conditions](08_figures/primary_s1/Volcano_Replicating_vs_NonReplicating.png)
 
-It provides a visual overview of genes showing higher or lower expression in the two conditions.
+*Figure 1. Volcano plot showing differential gene expression between Replicating and NonReplicating conditions using the primary S1 count matrix.*
 
-[Insert main volcano plot here]
+#### MA plot
 
-### 5.3 Expression patterns across samples
+![MA plot of the primary differential expression analysis](08_figures/primary_s1/Primary_MA_plot.png)
 
-The top-50 gene heatmap provides an overview of expression patterns across the samples.
+*Figure 2. MA plot illustrating the relationship between average expression and estimated log2 fold change in the primary analysis.*
 
-It helps visualise whether selected differentially expressed genes show condition-associated patterns across the experimental groups.
+### 5.2 Sample-level variation and expression patterns
 
-[Insert top-50 heatmap here]
+PCA was used to examine overall sample-level variation across experimental conditions and to investigate the distribution of infected samples separately.
 
-The heatmap is descriptive and should be interpreted alongside the underlying differential expression statistics.
+Sample correlation and distance heatmaps were also generated to examine similarities among biological replicates and experimental groups.
 
-### 5.4 Functional enrichment patterns
+![PCA of all experimental samples](08_figures/primary_s1/PCA_all_PC1_PC2.png)
 
-The exploratory enrichment analysis identified different functional annotation patterns between genes with higher expression in the Replicating and NonReplicating conditions.
+*Figure 3. PCA of all experimental samples using the primary S1 analysis.*
+
+![PCA of infected experimental samples](08_figures/primary_s1/PCA_infected_PC1_PC2.png)
+
+*Figure 4. PCA of infected experimental conditions, excluding the uninfected control group.*
+
+The PCA plots are exploratory visualisations of overall expression variation. They do not independently establish the biological cause of sample separation.
+
+### 5.3 Top differentially expressed gene patterns
+
+A heatmap of the top 50 genes was generated to visualise expression patterns across samples.
+
+This provides a complementary view of gene-level expression differences and helps examine whether selected expression patterns are associated with the experimental conditions.
+
+**Figure 5. Top 50 differentially expressed genes**
+
+*Insert the PNG of `Primary_top50_heatmap_replicate_effect_removed...` here using its exact uploaded filename.*
+
+The heatmap should be interpreted alongside the underlying differential expression statistics. It is a visual representation of selected genes rather than an independent statistical test.
+
+### 5.4 Functional enrichment: Biological patterns associated with the two conditions
+
+Functional enrichment analysis identified different groups of biological annotations among genes with higher expression in the Replicating and NonReplicating conditions.
 
 #### Genes with higher expression in Replicating
 
@@ -293,7 +278,7 @@ Enriched annotations included:
 - Inflammatory and cytokine-related signalling.
 - Endoplasmic reticulum protein processing.
 
-These annotations suggest that genes associated with metabolism, inflammatory responses and cellular stress are represented among the genes with higher expression in the Replicating condition.
+These findings indicate that genes annotated to metabolic processes, lipid-related functions, inflammatory responses and cellular stress were represented among the genes with higher expression in the Replicating condition.
 
 #### Genes with higher expression in NonReplicating
 
@@ -304,17 +289,21 @@ Enriched annotations included:
 - Sister chromatid segregation.
 - Cell-cycle-associated processes.
 
-These results indicate that cell-cycle-related genes are represented among the genes with higher expression in the NonReplicating condition.
+These findings indicate a greater representation of cell-cycle and chromosome-organisation annotations among genes with higher expression in the NonReplicating condition.
 
-The enrichment of cell-cycle-associated annotations does not establish that macrophage proliferation occurred.
+These enrichment patterns do not demonstrate actual macrophage proliferation or direct pathway activation.
 
-Likewise, pathway labels involving vascular development or disease-associated KEGG pathways should be interpreted as annotations to overlapping genes, not evidence that those biological events or diseases occurred in the experimental system.
+Disease-associated KEGG labels and vascular-development annotations should also be interpreted cautiously: they reflect overlapping gene annotations and do not establish that those diseases or biological events occurred in this experimental model.
 
-[Insert a representative GO BP or KEGG enrichment figure here]
+**Figure 6. Functional enrichment results**
 
-### 5.5 Cross-matrix robustness analysis
+*Insert the most informative GO Biological Process or KEGG enrichment PNG from `08_figures/integrated/` here, using its exact filename.*
 
-A comparison was performed between the primary S1 analysis and the GEO-derived sensitivity analysis.
+### 5.5 Sensitivity analysis: S1 vs GEO-derived count matrix
+
+The differential expression workflow was repeated using the GEO-derived rounded count matrix to assess the consistency of the primary results.
+
+The main comparison showed:
 
 | Metric | Result |
 |---|---:|
@@ -326,48 +315,51 @@ A comparison was performed between the primary S1 analysis and the GEO-derived s
 | Significant in both analyses | 935 |
 | S1-only significant genes | 217 |
 | GEO-only significant genes | 411 |
-| Directionally consistent jointly significant genes | 935/935 |
+| Same direction among jointly significant genes | 935/935 |
 | Spearman correlation across shared genes | 0.8949 |
 | Spearman correlation among jointly significant genes | 0.9933 |
 
-Although the number of significant genes differed between the two count matrices, the 935 genes significant in both analyses showed complete directional agreement in their estimated log2 fold changes.
+Although the number of statistically significant genes differed between the two count matrices, all 935 genes significant in both analyses showed the same direction of log2 fold change.
 
-The high correlation among jointly significant genes indicates strong agreement in effect-size direction and relative estimates for this subset.
+The high correlation among jointly significant genes indicates strong agreement in their estimated expression differences.
 
-However, the differences in significance demonstrate that statistical results can be influenced by the choice of count matrix.
+This suggests that several gene-level expression patterns were robust to the choice of count matrix, although the number of statistically significant genes was not identical.
 
-These comparisons provide a sensitivity assessment, not independent experimental validation, because both matrices originate from the same underlying study.
+Importantly, this comparison represents sensitivity analysis across two count matrices derived from the same study, not independent experimental validation.
 
-[Insert an S1 vs GEO comparison figure here, if available]
+### 5.6 Selected genes of interest
 
-## 6. Selected Genes of Interest
+A targeted panel of 26 genes was examined based on the biological processes and pathways identified during enrichment analysis.
 
-A targeted set of 26 genes was examined because they represented biological processes and pathways identified in the enrichment analysis.
+All 26 genes were significant at adjusted p-value < 0.05 and showed the same direction of expression difference in both the primary S1 and GEO sensitivity analyses.
 
-All 26 genes were significant at padj < 0.05 and showed the same direction of expression difference in both the S1 and GEO analyses.
+**Higher expression in Replicating (20 genes):**
 
-### Higher expression in Replicating
+`ANGPTL4, APOE, CXCL8, ENO1, ENO2, HK2, IL10, IL1A, LDHA, LRP1, MSR1, NPC1, NPC2, PFKFB4, PGAM1, PGK1, PLIN2, PTGS2, TREM2, VEGFC`
 
-| Gene | Gene | Gene | Gene |
-|---|---|---|---|
-| ANGPTL4 | APOE | CXCL8 | ENO1 |
-| ENO2 | HK2 | IL10 | IL1A |
-| LDHA | LRP1 | MSR1 | NPC1 |
-| NPC2 | PFKFB4 | PGAM1 | PGK1 |
-| PLIN2 | PTGS2 | TREM2 | VEGFC |
+**Higher expression in NonReplicating (6 genes):**
 
-### Higher expression in NonReplicating
+`AURKA, CCNB1, CDC20, CDC25C, MKI67, PLK1`
 
-| Gene | Gene | Gene |
-|---|---|---|
-| AURKA | CCNB1 | CDC20 |
-| CDC25C | MKI67 | PLK1 |
+This selected panel provides examples of genes representing the identified biological themes.
 
-This gene panel is intended to highlight selected examples for biological interpretation.
+It was selected based on the enrichment results and should not be interpreted as an independently validated or unbiased genome-wide gene signature.
 
-It was selected based on the enrichment results and is not an independent validation dataset or an unbiased genome-wide gene signature.
+## 6. Overall Interpretation
 
-## 7. Repository Organisation
+The independent reanalysis identified distinct host transcriptional profiles between THP-1-derived macrophage-like cells associated with replicating and non-replicating intracellular *S. Typhi*.
+
+The primary comparison identified 1,152 differentially expressed genes at adjusted p-value < 0.05.
+
+The functional enrichment results highlighted differences in the representation of inflammatory, metabolic, lipid-related and cellular stress-associated annotations in the Replicating condition, while cell-cycle and chromosome-segregation annotations were more represented among genes higher in the NonReplicating condition.
+
+The comparison between the S1 and GEO-derived count matrices showed strong directional consistency among jointly significant genes, despite differences in the total number of significant genes.
+
+**Overall, the findings suggest that different intracellular bacterial replication-state conditions are associated with distinct host transcriptional responses in this experimental model.**
+
+The results identify expression patterns and biological annotations for further investigation, but do not establish whether bacterial replication directly causes these host responses or determine the underlying molecular mechanisms.
+
+## 7. Repository Structure
 
 ```text
 Salmonella-Typhi-Host-Transcriptomic-Response/
@@ -406,13 +398,13 @@ Salmonella-Typhi-Host-Transcriptomic-Response/
 
 ### Directory descriptions
 
-| Directory | Description |
+| Directory | Contents |
 |---|---|
-| `01_raw_data` | Source information and original dataset references |
+| `01_raw_data` | Original data source information and download details |
 | `02_metadata` | Sample metadata and gene annotation files |
 | `03_processed_data` | Prepared count matrices and processed inputs |
-| `04_scripts` | R and PowerShell scripts used in the analysis |
-| `05_quality_control` | QC tables and diagnostic figures |
+| `04_scripts` | R and PowerShell analysis scripts |
+| `05_quality_control` | QC tables and diagnostic results |
 | `06_differential_expression` | Full and significant DESeq2 result tables |
 | `07_integrated_analysis` | Cross-matrix comparisons and enrichment results |
 | `08_figures` | PCA, volcano plots, heatmaps, MA plots and integrated figures |
@@ -420,7 +412,7 @@ Salmonella-Typhi-Host-Transcriptomic-Response/
 
 ## 8. Software and Reproducibility
 
-The analysis environment included:
+The analysis was conducted using:
 
 | Software | Version |
 |---|---|
@@ -430,47 +422,49 @@ The analysis environment included:
 | clusterProfiler | 4.20.3 |
 | Operating system | Windows |
 
-PowerShell was used to organise and execute the analysis workflow, while R was used for statistical analysis and functional enrichment.
+PowerShell was used to organise and execute the analysis workflow, while R was used for statistical analysis, differential expression and functional enrichment.
 
-The repository includes scripts, processed inputs, quality-control outputs, differential expression tables and figures to support transparency and reproducibility.
+The repository contains the analysis scripts, processed inputs, quality-control outputs, differential expression tables and visualisations.
 
-The original dataset can be obtained from GEO using accession GSE267899. Users reproducing the workflow should also consult the original supplementary files and ensure that the required R packages and dependencies are installed.
+Users wishing to reproduce the workflow should obtain the original data from GEO accession GSE267899 and consult the relevant supplementary files from the source publication.
 
-## 9. Limitations and Interpretation
+## 9. Limitations
 
-The findings should be interpreted in the context of the original experimental design.
+The findings should be interpreted within the scope of the original experimental design.
 
-**Cell model:** THP-1-derived macrophage-like cells are not equivalent to primary human macrophages and may not fully reproduce responses in primary cells or in vivo.
+1. **Cell model:** The experiment uses PMA-differentiated THP-1 cells, which are macrophage-like cells and not primary human macrophages.
 
-**Sample size:** Each experimental group contains three biological replicates, which limits statistical power and the ability to assess biological variability.
+2. **Sample size:** Each experimental group contains three biological replicates, limiting statistical power and the assessment of biological variability.
 
-**Experimental scope:** The analysis is based on one public study, one bacterial strain and one experimental time point.
+3. **Experimental scope:** The analysis is based on one study, one bacterial strain and one experimental time point.
 
-**Association rather than causation:** Differences in host gene expression are associated with the experimental conditions but cannot establish whether bacterial replication directly caused the transcriptional changes. Host-cell state may also influence bacterial replication.
+4. **Association rather than causation:** Differences in gene expression cannot establish whether bacterial replication directly caused the observed host transcriptional changes. Host-cell state may also influence bacterial replication.
 
-**Functional enrichment:** Over-representation analysis identifies functional annotations represented among selected genes. It does not directly measure pathway activity or prove a molecular mechanism.
+5. **Functional enrichment:** Enrichment analysis identifies over-represented functional annotations. It does not directly measure pathway activity or establish causal mechanisms.
 
-**Gene identifier mapping:** Some genes could not be mapped to Entrez identifiers, potentially reducing pathway coverage.
+6. **Gene identifier mapping:** Some genes could not be mapped to Entrez identifiers, potentially affecting pathway coverage.
 
-**Cross-matrix comparison:** The S1 and GEO count matrices originate from the same underlying study. Their agreement represents robustness across input matrices, not independent biological replication.
+7. **Cross-matrix comparison:** The S1 and GEO matrices originate from the same underlying study, so their agreement is not independent biological replication.
 
-**No experimental validation:** This project is an in-silico reanalysis and does not include new wet-laboratory experiments or experimental validation.
+8. **No experimental validation:** This project is an in-silico reanalysis and does not include new wet-laboratory experiments or experimental validation.
 
-## 10. Scope and Contribution of This Project
+## 10. Scope and Contribution
 
-This repository documents an independent computational reanalysis of an existing public RNA-seq dataset.
+This project is an independent computational reanalysis of an existing public RNA-seq dataset.
 
-The work focuses on:
+Its contributions include:
 
-- Re-examining host differential gene expression associated with intracellular bacterial replication-state conditions.
-- Performing quality control and exploratory sample-level analysis.
-- Comparing nine differential expression contrasts.
-- Assessing the consistency of results across two count matrices.
-- Comparing selected findings with the published supplementary results.
-- Exploring biological annotations associated with differentially expressed genes.
-- Organising the workflow and results for transparency and reproducibility.
+- Independent examination and preparation of two count matrices from the same study.
+- Sample-level quality control and exploratory PCA.
+- Nine DESeq2 differential expression comparisons.
+- A focused investigation of the Replicating vs NonReplicating contrast.
+- Sensitivity analysis and gene-level comparison across two count matrices.
+- Comparison with published supplementary differential expression results.
+- Exploratory GO and KEGG functional enrichment.
+- Identification of a selected panel of 26 directionally consistent genes.
+- Organisation of scripts, result tables and figures into a reproducible research repository.
 
-The contribution of this work is the systematic reanalysis, cross-matrix comparison and cautious interpretation of the publicly available transcriptomic data.
+The contribution lies in the systematic reanalysis, cross-matrix comparison and biological interpretation of publicly available transcriptomic data, rather than the generation of new experimental data.
 
 ## 11. Data Availability and Acknowledgements
 
@@ -478,19 +472,19 @@ The original RNA-seq dataset is publicly available through the NCBI Gene Express
 
 **GSE267899:** https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267899
 
-The original study and its authors should be acknowledged when using the dataset or supplementary materials.
+The original study and its authors should be acknowledged when using the dataset and supplementary materials.
 
 This repository presents an independent reanalysis and does not claim ownership of the original experimental data.
 
 ## 12. Citation
 
-The original study should be cited as the source of the dataset.
+The original study should be cited as the source of the RNA-seq dataset.
 
-**Schade et al. (2024).** Full bibliographic details and DOI to be added after verification against the original publication.
+**Schade et al. (2024).** Full bibliographic details, article title and DOI to be added after verification against the original publication.
 
 ---
 
-**Project category:** Independent computational reanalysis  
+**Project type:** Independent computational reanalysis  
 **Primary method:** RNA-seq differential expression analysis  
 **Statistical framework:** DESeq2  
 **Primary comparison:** Replicating vs NonReplicating  
