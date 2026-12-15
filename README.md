@@ -275,11 +275,9 @@ It provides a visual overview of genes showing higher or lower expression in the
 
 #### Figure 2. Differential expression: Replicating vs NonReplicating
 
-![Volcano plot showing differential gene expression](08_figures/primary_s1/Volcano_Replicating_vs_NonReplicating.png)
+![Volcano plot showing differential gene expression](08_figures/primary_s1/volcano_plots/Volcano_Replicating_vs_NonReplicating.png)
 
 *Figure 2. Volcano plot showing differential gene expression between Replicating and NonReplicating conditions. The x-axis represents log2 fold change, while the y-axis represents statistical significance (-log10 adjusted p-value).*
-
-[View high-resolution PDF](08_figures/primary_s1/Volcano_Replicating_vs_NonReplicating.pdf)
 
 ### Expression patterns across samples
 
