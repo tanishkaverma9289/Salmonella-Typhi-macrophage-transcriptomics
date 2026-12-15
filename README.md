@@ -140,6 +140,12 @@ PCA was used to examine overall sample-level variation and visualise similaritie
 
 Both the complete dataset and infected experimental conditions were examined.
 
+#### Figure 1. Overall sample distribution
+
+![Overall PCA](08_figures/primary_s1/PCA_all_PC1_PC2.png)
+
+*Figure 1. Principal component analysis of all six experimental groups, showing overall sample-level variation.*
+
 **Sample correlation analysis**
 
 Sample-to-sample correlation was assessed to examine similarities in expression profiles across biological replicates and experimental groups.
@@ -267,7 +273,13 @@ The volcano plot presents the relationship between estimated log2 fold changes a
 
 It provides a visual overview of genes showing higher or lower expression in the two conditions.
 
-[Insert main volcano plot here]
+#### Figure 2. Differential expression: Replicating vs NonReplicating
+
+![Volcano plot showing differential gene expression](08_figures/primary_s1/Volcano_Replicating_vs_NonReplicating.png)
+
+*Figure 2. Volcano plot showing differential gene expression between Replicating and NonReplicating conditions. The x-axis represents log2 fold change, while the y-axis represents statistical significance (-log10 adjusted p-value).*
+
+[View high-resolution PDF](08_figures/primary_s1/Volcano_Replicating_vs_NonReplicating.pdf)
 
 ### Expression patterns across samples
 
@@ -275,7 +287,13 @@ The top-50 gene heatmap provides an overview of expression patterns across the s
 
 It helps visualise whether selected differentially expressed genes show condition-associated patterns across the experimental groups.
 
-[Insert top-50 heatmap here]
+#### Figure 3. Top 50 differentially expressed genes
+
+![Top 50 gene expression heatmap](08_figures/primary_s1/Primary_top50_heatmap_replicate_effect_removed.png)
+
+*Figure 3. Heatmap showing the expression patterns of the top 50 differentially expressed genes across experimental samples. The visualisation accounts for replicate effects, allowing comparison of expression patterns across experimental conditions.*
+
+[View high-resolution PDF](08_figures/primary_s1/Primary_top50_heatmap_replicate_effect_removed.pdf)
 
 The heatmap is descriptive and should be interpreted alongside the underlying differential expression statistics.
 
