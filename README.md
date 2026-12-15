@@ -352,7 +352,7 @@ These comparisons provide a sensitivity assessment, not independent experimental
 
 #### Figure 4. Agreement Between Log2 Fold-Change Estimates
 
-![Agreement between S1 and GEO log2 fold changes](08_figures/integrated/S1_GEO_log2FC_agreement.png)
+<img src="08_figures/integrated/S1_GEO_log2FC_agreement.png" width="650">
 
 *Figure 4. Agreement between log2 fold-change estimates obtained using the primary S1 count matrix and the GEO-derived rounded count matrix.*
 
