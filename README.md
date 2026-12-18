@@ -1,6 +1,6 @@
 # Salmonella Typhi–Host Transcriptomic Response
 
-### An independent RNA-seq reanalysis of host transcriptional responses associated with different intracellular replication states of *Salmonella enterica* serovar Typhi in THP-1-derived macrophage-like cells.
+### RNA-seq reanalysis of host transcriptional responses associated with different intracellular replication states of *Salmonella enterica* serovar Typhi in THP-1-derived macrophage-like cells.
 
 **Research areas:** Host–pathogen interactions | Transcriptomics | Differential gene expression | Immunology | Functional enrichment
 
